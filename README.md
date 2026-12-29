@@ -42,17 +42,7 @@ The system provides role-specific interfaces for students, faculty members, and 
 
 ## System Architecture
 
-```text
-Students | Faculty | Administration
-                 |
-          React Frontend
-                 |
-             REST API
-                 |
-          Node.js Backend
-                 |
-           MySQL Database
-```
+![EduVerse AI System Architecture](architecture-dark.png)
 
 The frontend communicates with the ERP API using HTTP requests. The backend processes authentication, role-specific operations, and academic workflows, while MySQL stores relational data. The deployed frontend, ERP backend, and database run as separate services on Railway.
 
@@ -176,4 +166,6 @@ The project demonstrates full-stack application development, database integratio
 **EduVerse AI — Simplifying Academics. Connecting Education.**
 
 </div>
+
+
 
