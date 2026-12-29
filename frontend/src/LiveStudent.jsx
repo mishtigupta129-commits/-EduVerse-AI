@@ -1,0 +1,1 @@
+import React from "react"; import EduHome from "./EduHome"; export default function LiveStudent(){return <EduHome faculty={false}/>}

@@ -1,0 +1,583 @@
+@import "tailwindcss";
+
+
+/* =====================================================
+   DARK THEME
+===================================================== */
+
+.dark-theme {
+  min-height: 100vh;
+  background: #020617;
+  color: #ffffff;
+}
+
+
+/* =====================================================
+   LIGHT THEME
+===================================================== */
+
+.light-theme {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.dark-theme .theme-header {
+  background: #020617;
+  border-color: #1e293b;
+}
+
+.light-theme .theme-header {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+
+/* =====================================================
+   TEXT
+===================================================== */
+
+.dark-theme .theme-text {
+  color: #ffffff;
+}
+
+.light-theme .theme-text {
+  color: #0f172a;
+}
+
+
+.dark-theme .theme-muted {
+  color: #94a3b8;
+}
+
+.light-theme .theme-muted {
+  color: #64748b;
+}
+
+
+/* =====================================================
+   BUTTON
+===================================================== */
+
+.dark-theme .theme-button {
+  background: #0f172a;
+  border-color: #334155;
+  color: #ffffff;
+}
+
+.light-theme .theme-button {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+
+.dark-theme .theme-button:hover {
+  background: #1e293b;
+}
+
+.light-theme .theme-button:hover {
+  background: #eff6ff;
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.dark-theme .theme-input {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.light-theme .theme-input {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.dark-theme .theme-sidebar {
+  background: #020617;
+  border-color: #1e293b;
+  color: #ffffff;
+}
+
+.light-theme .theme-sidebar {
+  background: #ffffff;
+  border-color: #e2e8f0;
+  color: #0f172a;
+}
+
+
+.dark-theme .theme-sidebar-border {
+  border-color: #1e293b;
+}
+
+.light-theme .theme-sidebar-border {
+  border-color: #e2e8f0;
+}
+
+
+/* =====================================================
+   SIDEBAR ITEMS
+===================================================== */
+
+.dark-theme .theme-sidebar-item {
+  color: #94a3b8;
+}
+
+.dark-theme .theme-sidebar-item:hover {
+  background: #0f172a;
+  color: #ffffff;
+}
+
+
+.light-theme .theme-sidebar-item {
+  color: #475569;
+}
+
+.light-theme .theme-sidebar-item:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+
+/* =====================================================
+   DASHBOARD CARDS
+===================================================== */
+
+.light-theme .bg-slate-900 {
+  background-color: #ffffff !important;
+}
+
+.light-theme .bg-slate-900\/60 {
+  background-color: #ffffff !important;
+}
+
+.light-theme .bg-slate-900\/80 {
+  background-color: #ffffff !important;
+}
+
+.light-theme .bg-slate-900\/90 {
+  background-color: #ffffff !important;
+}
+
+
+/* =====================================================
+   DARK BACKGROUND CONVERSION
+===================================================== */
+
+.light-theme .bg-slate-950 {
+  background-color: #f8fafc !important;
+}
+
+.light-theme .bg-slate-800 {
+  background-color: #f1f5f9 !important;
+}
+
+
+/* =====================================================
+   TEXT CONVERSION
+===================================================== */
+
+.light-theme .text-white {
+  color: #0f172a !important;
+}
+
+.light-theme .text-slate-300 {
+  color: #334155 !important;
+}
+
+.light-theme .text-slate-400 {
+  color: #475569 !important;
+}
+
+.light-theme .text-slate-500 {
+  color: #64748b !important;
+}
+
+
+/* =====================================================
+   BORDER CONVERSION
+===================================================== */
+
+.light-theme .border-slate-800 {
+  border-color: #e2e8f0 !important;
+}
+
+.light-theme .border-slate-700 {
+  border-color: #cbd5e1 !important;
+}
+
+
+/* =====================================================
+   INPUTS
+===================================================== */
+
+.light-theme input {
+  color: #0f172a;
+}
+
+.light-theme input::placeholder {
+  color: #94a3b8;
+}
+
+
+/* =====================================================
+   SCROLLBAR
+===================================================== */
+
+.light-theme ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.light-theme ::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+.light-theme ::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body {
+  margin: 0;
+}
+/* DASHBOARD THEME CARDS */
+.dark-theme .theme-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.light-theme .theme-card {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.dark-theme .theme-item {
+  background: #020617;
+  border-color: #1e293b;
+}
+
+.light-theme .theme-item {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+/* NOTIFICATION FILTERS */
+
+.dark-theme .theme-filter {
+  background: #0f172a;
+  color: #94a3b8;
+}
+
+.dark-theme .theme-filter:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.light-theme .theme-filter {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.light-theme .theme-filter:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+/* ============================= */
+/* CHATBOT */
+/* ============================= */
+
+.dark-theme .chatbot-window {
+  background: #020617;
+  border-color: #1e293b;
+}
+
+.light-theme .chatbot-window {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.dark-theme .chatbot-message {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.light-theme .chatbot-message {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.dark-theme .chatbot-muted {
+  color: #64748b;
+}
+
+.light-theme .chatbot-muted {
+  color: #64748b;
+}
+
+.dark-theme .chatbot-chip {
+  background: #0f172a;
+  color: #94a3b8;
+  border: 1px solid #1e293b;
+}
+
+.dark-theme .chatbot-chip:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.light-theme .chatbot-chip {
+  background: #f8fafc;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.light-theme .chatbot-chip:hover {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.dark-theme .chatbot-border {
+  border-color: #1e293b;
+}
+
+.light-theme .chatbot-border {
+  border-color: #e2e8f0;
+}
+
+.dark-theme .chatbot-input {
+  background: #0f172a;
+  border-color: #334155;
+}
+
+.light-theme .chatbot-input {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.dark-theme .chatbot-text {
+  color: #ffffff;
+}
+
+.light-theme .chatbot-text {
+  color: #0f172a;
+}
+
+.dark-theme .chatbot-text::placeholder {
+  color: #64748b;
+}
+
+.light-theme .chatbot-text::placeholder {
+  color: #94a3b8;
+}
+
+.chatbot-messages {
+  scrollbar-width: thin;
+}
+/* ============================= */
+/* ASSIGNMENTS */
+/* ============================= */
+
+.dark-theme .theme-search,
+.dark-theme .theme-select {
+  background: #0f172a;
+  border-color: #334155;
+  color: #ffffff;
+}
+
+.light-theme .theme-search,
+.light-theme .theme-select {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  color: #0f172a;
+}
+
+.dark-theme .theme-search::placeholder {
+  color: #64748b;
+}
+
+.light-theme .theme-search::placeholder {
+  color: #94a3b8;
+}
+
+.dark-theme .theme-filter {
+  background: #0f172a;
+  color: #94a3b8;
+}
+
+.dark-theme .theme-filter:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.light-theme .theme-filter {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.light-theme .theme-filter:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.dark-theme .theme-modal-border {
+  border-color: #1e293b;
+}
+
+.light-theme .theme-modal-border {
+  border-color: #e2e8f0;
+}
+
+.dark-theme .theme-close {
+  color: #94a3b8;
+}
+
+.dark-theme .theme-close:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.light-theme .theme-close {
+  color: #64748b;
+}
+
+.light-theme .theme-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.dark-theme .theme-subcard {
+  background: #020617;
+}
+
+.light-theme .theme-subcard {
+  background: #f8fafc;
+}
+
+.dark-theme .theme-upload {
+  border-color: #334155;
+  background: #020617;
+}
+
+.light-theme .theme-upload {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.dark-theme .theme-upload:hover {
+  border-color: #3b82f6;
+  background: #0f172a;
+}
+
+.light-theme .theme-upload:hover {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.dark-theme .theme-cancel {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.dark-theme .theme-cancel:hover {
+  background: #334155;
+}
+
+.light-theme .theme-cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.light-theme .theme-cancel:hover {
+  background: #e2e8f0;
+}
+/* ============================= */
+/* AI RECOMMENDATIONS */
+/* ============================= */
+
+.dark-theme .theme-action {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.dark-theme .theme-action:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+.light-theme .theme-action {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.light-theme .theme-action:hover {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.dark-theme .theme-modal-border {
+  border-color: #1e293b;
+}
+
+.light-theme .theme-modal-border {
+  border-color: #e2e8f0;
+}
+
+.dark-theme .theme-subcard {
+  background: #020617;
+}
+
+.light-theme .theme-subcard {
+  background: #f8fafc;
+}
+
+.dark-theme .theme-close {
+  color: #94a3b8;
+}
+
+.dark-theme .theme-close:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+.light-theme .theme-close {
+  color: #64748b;
+}
+
+.light-theme .theme-close:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.dark-theme .theme-cancel {
+  background: #1e293b;
+  color: #cbd5e1;
+}
+
+.dark-theme .theme-cancel:hover {
+  background: #334155;
+}
+
+.light-theme .theme-cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.light-theme .theme-cancel:hover {
+  background: #e2e8f0;
+}

@@ -1,0 +1,51 @@
+
+# Dependencies
+node_modules/
+dist/
+build/
+
+# Sensitive files
+.env
+.env.*
+*.sql
+*.db
+*.sqlite
+*.pem
+*.key
+
+# Backup folders
+*backup*/
+*undo*/
+
+# Other files
+*.log
+*.zip
+uploads/
+.vscode/
+.DS_Store
+
+# Old update scripts
+/*.cjs
+
+# Private data
+*.csv
+*.xlsx
+*.bak
+*.sqlite3
+
+# Backup files
+*backup*
+*undo*
+
+/backend/Upgrade/
+
+node_modules/
+dist/
+.env
+.env.*
+.registry-admin
+.students-key
+*.sql
+*.pem
+*.key
+.railway/

@@ -1,0 +1,37 @@
+.evfac{--p:#0f192d;--b:#050d20;--e:#24334b;--i:#f4f7ff;--m:#a5b9d5;--a:#98a5ff;color:var(--i);font:14px/1.55 system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;color-scheme:dark}
+.light-theme .evfac{--p:white;--b:#f4f7fc;--e:#dbe4ef;--i:#172641;--m:#506381;--a:#5141dd;color-scheme:light}
+.evfac :is(header,footer,.person,.actions,button){display:flex;align-items:center;gap:10px}
+.evfac header,.evfac footer{flex-wrap:wrap}
+.evfac header>:first-child,.evfac footer small{margin-right:auto}
+.evfac h1,.evfac h2{font-weight:700;font-size:22px;letter-spacing:-.4px}
+.evfac h2{font-size:17px}
+.evfac small{display:block;font-size:13px;color:var(--m)}
+.evfac :is(input,button,select){border:1px solid var(--e);background:var(--b);padding:9px 12px;border-radius:10px;color:inherit;max-width:100%;font-size:13px}
+.evfac button{cursor:pointer;justify-content:center}
+.evfac button:hover{border-color:var(--a)}
+.evfac button:disabled{opacity:.5;cursor:default}
+.evfac .primary{background:#513af4;color:white;padding:11px 18px}
+.evfac .metrics,.evfac .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.evfac article,.evfac .metrics button,.evfac form{background:var(--p);border:1px solid var(--e);border-radius:16px;overflow:hidden}
+.evfac .metrics button{justify-content:space-between;text-align:left;padding:20px}
+.evfac strong{font-size:26px}
+.evfac .metrics svg,.evfac .person span{color:var(--a);background:#736eff21;padding:10px;width:42px;height:42px;border-radius:12px}
+.evfac .metrics button:nth-child(2) svg{color:#11bd96;background:#16bd9421}
+.evfac .metrics button:last-child svg{color:#fd7589;background:#fd758921}
+.evfac article header,.evfac footer,.evfac article p{padding:16px}
+.evfac .scroll{overflow:auto}
+.evfac table{width:100%;font-size:13px;text-align:left;border-collapse:collapse;white-space:nowrap}
+.evfac td,.evfac th{border-block:1px solid var(--e);padding:14px}
+.evfac th{background:var(--b)}
+.evfac .person span{display:grid;place-content:center;border-radius:50%;font-weight:bold}
+.evfac em{background:#ccf7e9;color:#00624e;padding:4px 10px;border-radius:20px;font:600 12px system-ui}
+.evfac em.off{background:#ffe0e7;color:#99203a}
+.evfac .actions button{padding:6px 9px}
+.evfac .veil{position:fixed;inset:0;display:grid;place-items:center;z-index:9999;background:#020617bb;padding:16px}
+.evfac form{width:min(670px,100%);max-height:90vh;overflow:auto;padding:24px}
+.evfac .fields{grid-template-columns:1fr 1fr;margin:20px 0}
+.evfac label input{display:block;width:100%;margin-top:6px}
+.evfac label:last-child{grid-column:1/-1}
+.evfac p{margin-bottom:12px;color:var(--m)}
+.evfac [role=alert]{color:#fa785a}
+@media(max-width:680px){.evfac .metrics,.evfac .fields{grid-template-columns:100%;gap:8px}.evfac .metrics button{padding:10px 16px}.evfac .metrics small{display:inline;margin-right:12px}.evfac header input{width:100%}}

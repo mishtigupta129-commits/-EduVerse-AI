@@ -1,0 +1,20 @@
+{
+  "name": "eduverse-student-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EduVerse AI Student Dashboard API with MySQL",
+  "main": "server.js",
+  "scripts": {
+    "start": "node erp.cjs",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "mysql2": "^3.27.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

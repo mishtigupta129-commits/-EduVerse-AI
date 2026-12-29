@@ -1,0 +1,283 @@
+<!doctype html><meta charset="utf-8" /><meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+/><title>Faculty attendance demo</title>
+<style>
+  body {
+    color-scheme: dark;
+    background: #020617;
+    color: #eef4ff;
+    font: 16px system-ui;
+    max-width: 900px;
+    margin: auto;
+    padding: 4vw;
+  }
+  section,
+  fieldset,
+  button,
+  input,
+  select {
+    background: #101a30;
+    color: inherit;
+    border: 1px solid #314260;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 4px;
+  }
+  button {
+    cursor: pointer;
+    background: #1946ad;
+  }
+  label {
+    display: inline-block;
+  }
+  article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #293650;
+    padding: 6px;
+  }
+  p {
+    color: #93c5fd;
+  }
+  fieldset {
+    min-width: 0;
+  }
+  input {
+    max-width: 80%;
+  }
+</style>
+<h1>Faculty attendance</h1>
+<p>Local demo · B.Tech CSE</p>
+<section>
+  <h2 id="count">Student directory</h2>
+  <select id="filter" aria-label="Filter directory">
+    <option value="">All sections</option>
+  </select>
+  <input type="search" id="find" placeholder="Search name or roll" />
+  <p id="matches"></p>
+  <div id="directory" style="max-height: 260px; overflow: auto"></div>
+  <h2 id="lookup">Student lookup</h2>
+  <input id="student" list="people" placeholder="Name or roll" /><datalist
+    id="people"
+  ></datalist
+  ><button id="check">View saved report</button>
+  <div id="report"></div>
+</section>
+<fieldset id="editor">
+  <legend>Class register</legend>
+  <label
+    >Section
+    <select id="section"></select></label
+  ><input type="date" id="day" /><select id="slot"></select
+  ><select id="subject"></select>
+  <p>CSV format · roll,status · 50 rows with Present or Absent</p>
+  <input id="csv" type="file" accept=".csv" /><button id="all">
+    All present</button
+  ><button id="none">All absent</button><button id="save">Save section</button>
+  <p id="msg" role="status"></p>
+  <div id="list"></div>
+</fieldset>
+<script type="module">
+  const $ = (id) => document.getElementById(id);
+  async function api(path, body) {
+    const res = await fetch(path, {
+      method: body ? "POST" : "GET",
+      headers: { Authorization: "Bearer " + location.hash.slice(1) },
+      body: JSON.stringify(body),
+    });
+    const result = await res.json();
+    if (!res.ok) throw Error(result);
+    return result;
+  }
+  window.addEventListener("unhandledrejection", (e) =>
+    alert(e.reason.message + " — reopen the current terminal link if needed."),
+  );
+  const { roster, subjects, slots, today } = await api("/setup");
+
+  $("count").textContent = "Student directory · " + roster.length + " students";
+  for (const section of new Set(roster.map((x) => x.section))) {
+    $("filter").add(
+      new Option(
+        "CSE " +
+          section +
+          " · " +
+          roster.filter((x) => x.section === section).length,
+        section,
+      ),
+    );
+  }
+  function render() {
+    const group = roster.filter(
+      (x) =>
+        (!$("filter").value || $("filter").value === x.section) &&
+        (x.roll + " " + x.name)
+          .toLowerCase()
+          .includes($("find").value.trim().toLowerCase()),
+    );
+    $("matches").textContent =
+      group.length +
+      " results · Select a student to view saved attendance. Use Class register below to mark a section.";
+    $("directory").replaceChildren();
+    for (const x of group) {
+      const row = document.createElement("article");
+      const button = document.createElement("button");
+      button.textContent = "Report";
+      button.onclick = () => {
+        $("student").value = x.roll;
+        $("check").click();
+        $("lookup").scrollIntoView();
+      };
+      row.append(x.roll + " · " + x.name + " · CSE " + x.section, button);
+      $("directory").append(row);
+    }
+    $("directory").scrollTop = 0;
+  }
+  $("filter").onchange = $("find").oninput = render;
+  render();
+  for (const x of roster) $("people").append(new Option(x.name, x.roll));
+  $("student").value = "CSE001";
+  $("check").onclick = async () => {
+    const query = $("student").value.trim().toLowerCase();
+    const person = roster.find((x) =>
+      [x.roll, x.name].some((v) => v.toLowerCase() === query),
+    );
+    if (!person) return alert("Choose a student");
+    const { rows } = await api("/student?roll=" + person.roll);
+    function stats(records) {
+      const p = records.reduce((a, r) => a + r.present, 0);
+      return records.length
+        ? p +
+            "/" +
+            records.length +
+            " · " +
+            ((100 * p) / records.length).toFixed(2) +
+            "%"
+        : "No records";
+    }
+    $("report").innerText = [
+      person.name + " · Section " + person.section + " · " + stats(rows),
+      ...subjects.map(
+        (s) => s + " " + stats(rows.filter((x) => x.subject === s)),
+      ),
+    ].join("\n");
+    const details = document.createElement("details");
+    details.innerHTML = "<summary>Lecture history</summary>";
+    for (const r of rows)
+      details.append(
+        document.createTextNode(
+          r.day +
+            " · " +
+            slots[r.slot] +
+            " · " +
+            r.subject +
+            " · " +
+            (r.present ? "Present" : "Absent"),
+        ),
+        document.createElement("br"),
+      );
+    $("report").append(details);
+  };
+  for (const s of "ABCD") $("section").add(new Option(s, s));
+  subjects.forEach((s) => $("subject").add(new Option(s, s)));
+  slots.forEach((s, i) => $("slot").add(new Option(s, i)));
+  $("day").value = $("day").max = today;
+  let path, fields, exists;
+  async function load() {
+    $("editor").disabled = true;
+    $("list").replaceChildren();
+    $("csv").value = "";
+    fields = {};
+    try {
+      path =
+        "/class?" +
+        new URLSearchParams({
+          day: $("day").value,
+          section: $("section").value,
+          slot: $("slot").value,
+        });
+      const rows = await api(path);
+      exists = rows.length > 0;
+      $("subject").value = rows[0]?.subject || subjects[0];
+      for (const x of roster.filter((x) => x.section === $("section").value)) {
+        const row = document.createElement("article");
+        const input = document.createElement("select");
+        fields[x.roll] = input;
+        input.add(new Option("Unmarked", ""));
+        input.add(new Option("Present", "1"));
+        input.add(new Option("Absent", "0"));
+        input.value = rows.find((r) => r.roll === x.roll)?.present ?? "";
+        row.append(x.roll + " · " + x.name, input);
+        $("list").append(row);
+      }
+      $("msg").textContent = exists ? "Editing saved lecture" : "New lecture";
+    } finally {
+      $("editor").disabled = false;
+    }
+  }
+  for (const id of ["section", "day", "slot"]) $(id).onchange = load;
+  $("all").onclick = () =>
+    Object.values(fields).forEach((x) => (x.value = "1"));
+  $("none").onclick = () =>
+    Object.values(fields).forEach((x) => (x.value = "0"));
+  $("csv").onchange = async () => {
+    const file = $("csv").files[0];
+    if (!file) return;
+    $("editor").disabled = true;
+    try {
+      const lines = (await file.text()).trim().split(/\r?\n/);
+      const values = new Map();
+      if (lines.shift().trim().toLowerCase() !== "roll,status")
+        return alert("Expected roll,status");
+      for (const line of lines) {
+        const [roll, status, ...extra] = line
+          .trim()
+          .toUpperCase()
+          .split(",")
+          .map((x) => x.trim());
+        if (
+          extra.length ||
+          !Object.hasOwn(fields, roll) ||
+          values.has(roll) ||
+          !["PRESENT", "ABSENT"].includes(status)
+        )
+          return alert("Invalid row " + line);
+        values.set(roll, status === "PRESENT" ? "1" : "0");
+      }
+      if (values.size !== 50) return alert("Expected 50 students");
+      values.forEach((v, k) => (fields[k].value = v));
+      $("msg").textContent = "CSV loaded. Review before saving.";
+    } finally {
+      $("editor").disabled = false;
+      $("csv").value = "";
+    }
+  };
+  $("save").onclick = async () => {
+    if (
+      Object.keys(fields).length !== 50 ||
+      Object.values(fields).some((x) => x.value === "")
+    )
+      return alert("Mark all 50 students");
+    if (
+      exists &&
+      !confirm("Replace the entire saved lecture for this section and slot?")
+    )
+      return;
+    $("editor").disabled = true;
+    try {
+      const marks = Object.fromEntries(
+        Object.entries(fields).map(([k, x]) => [k, Number(x.value)]),
+      );
+      $("msg").textContent = await api(path, {
+        subject: $("subject").value,
+        marks,
+      });
+      exists = true;
+      $("check").click();
+    } finally {
+      $("editor").disabled = false;
+    }
+  };
+  await load();
+</script>

@@ -1,0 +1,50 @@
+/* EduVerse Teal */
+@media screen {
+.evTone.light-theme{--page:#eff5f6;--surface:#fff;--subtle:#f4f8f9;--line:#d7e3e6;--text:#112c3c;--secondary:#486173;--teal:#007267;--tint:#daf5ef;--orange:#a34b08;--red:#bf3046;--purple:#6847b8;--blue:#235db0;color-scheme:light}
+.evTone.dark-theme{--page:#081420;--surface:#122435;--subtle:#0c1c2b;--line:#2b4256;--text:#f1f8fa;--secondary:#b2c7d6;--teal:#5ee2ca;--tint:#103e40;--orange:#ffba76;--red:#ff8994;--purple:#c7abff;--blue:#82bbff;color-scheme:dark}
+.evTone:is(.dark-theme,.light-theme){--ev-line:var(--line);--ev-text:var(--text);--brand:#00786e;--hero:linear-gradient(110deg,#103952,#006f6b 73%,#07877c);background:var(--page)!important;color:var(--text)!important;accent-color:var(--brand)}
+.evTone:is(.dark-theme,.light-theme) .theme-card{background-color:var(--surface)!important}
+.evTone:is(.dark-theme,.light-theme) :is(.theme-item,.theme-select){background-color:var(--subtle)!important;color:var(--text)!important}
+.evTone:is(.dark-theme,.light-theme) .theme-text{color:var(--text)!important}
+.evTone:is(.dark-theme,.light-theme) .theme-muted{color:var(--secondary)!important}
+.evTone:is(.dark-theme,.light-theme) :is(.theme-modal-border,.theme-select,.border-indigo-500\/30){border-color:var(--line)!important}
+.evTone main>.border-indigo-500\/30{background:var(--surface)}
+.evTone :is(input,textarea,select):focus-visible,.evTone :is(button,a):focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.evTone .evRail nav a:not(.railCurrent),.evTone aside nav a.theme-item{background:transparent!important;color:var(--secondary)!important;font-weight:550}
+.evTone .evRail nav a:not(.railCurrent):hover,.evTone aside nav a.theme-item:hover{background:var(--tint)!important}
+.evTone :is(.railBrand b span,.text-indigo-500,.text-indigo-600,.text-indigo-400,.text-blue-500,.text-blue-600,.text-blue-400,.text-indigo-700,.text-blue-700){color:var(--teal)!important}
+.evTone :is(.evRail .railFoot i,.evRail .railFoot>div,.bg-indigo-100,.bg-blue-100,.bg-indigo-50,.bg-blue-50,.sd .cal){background:var(--tint)!important;color:var(--teal)!important}
+.evTone :is(.evRail nav .railCurrent,.railBrand i,.bg-indigo-600,.bg-indigo-500,.bg-blue-600,.bg-blue-500,.bg-violet-600,.oa .oa-active,.oa .oa-primary,.evn .bar,.evn button[aria-pressed=true],.campus .blue,.primary,.evplan button[aria-pressed=true],.evplan dialog footer button,.sd button[aria-pressed=true],.rc .rc-search,.rc .rc-band button){background:var(--brand)!important;color:white!important;border-color:var(--brand)!important;box-shadow:none!important}
+.evTone :is(.primary,.bg-blue-600,.bg-indigo-600,.oa-primary,.campus .blue):hover{background:#00655c!important}
+.evTone main :is(.fh,.sd,.officeHome,.evplan,.evStudentBio,.fp,.evpg,.evn,.campus,.evrep,.evcat,.evfac,.oa){
+ --line:var(--ev-line);--text:var(--ev-text);--bg:var(--surface);--paper:var(--surface);--card:var(--surface);--base:var(--subtle);--panel:var(--subtle);--field:var(--subtle);--edge:var(--line);--border:var(--line);--ink:var(--text);--muted:var(--secondary);--soft:var(--secondary);--accent:var(--teal);--link:var(--teal);--good:var(--teal);--warn:var(--orange);--track:var(--line);--sky:var(--teal);--p:var(--surface);--b:var(--subtle);--e:var(--line);--i:var(--text);--m:var(--secondary);--a:var(--teal)
+}
+.evTone main :is(.oa,.evpg){--panel:var(--surface);--bg:var(--page);--blue:var(--teal)}
+.evTone main .evplan{--purple:var(--teal)}
+.evTone main :is(.sd .welcome,.evplan .focus,.fp .identity,.evStudentBio .identity){background:var(--hero)}
+.evTone main :is(.sd .welcome,.evplan .focus,.identity) :is(small,p,.meta){color:#e1fffa}
+.evTone .evplan .focus button{color:#00655c}
+.evTone .evplan .dial div{background:#075452}
+.evTone :is(.fp,.evStudentBio) .portrait{background:#daf5ef;color:#00594f}
+.evTone :is(.fp,.evStudentBio) article:first-child{border-left-color:var(--teal)}
+.evTone main .sd .bar>div div{background:linear-gradient(90deg,#087e78,#26b6a1)}
+.evTone main :is(.stats,.fhcards,.four)>a:nth-child(1) i{--ico:var(--blue)}
+.evTone main :is(.stats,.fhcards,.four)>a:nth-child(2) i{--ico:var(--teal)}
+.evTone main :is(.stats,.fhcards,.four)>a:nth-child(3) i{--ico:var(--purple)}
+.evTone main :is(.stats,.fhcards,.four)>a:nth-child(4) i{--ico:var(--orange)}
+.evTone main :is(.stats,.fhcards,.four)>a i{color:var(--ico);background:color-mix(in srgb,var(--ico) 12%,transparent)}
+.evTone .sd .notice i:not(.seen),.evTone .officeHome .entry:before,.evTone .evn i{background:var(--teal)}
+.evTone main .officeHome .two .two a:nth-child(3) strong,.evTone main .officeHome em{color:var(--orange)}
+.evTone main .officeHome .two .two a:nth-child(4) strong{color:var(--red)}
+.evTone main .evpg .rc{background:var(--page);color:var(--text)}
+.evTone main .evpg .rc :is(.rc-card,.rc-form,.rc-title,.rc-summary,.rc-person,.rc-foot){background:var(--surface);color:var(--text);border-color:var(--line)}
+.evTone main .evpg .rc .rc-band{background:var(--hero);color:white;padding:16px;border-radius:14px}
+.evTone main .evpg .rc .rc-band small{color:#e1fffa}
+.evTone main .evpg .rc :is(.rc-body,.rc-item){border-color:var(--line)}
+.evTone main .evpg .rc :is(.rc-block,select,input){background:var(--subtle);color:var(--text);color-scheme:inherit;border-color:var(--line)}
+.evTone main .evpg .rc .rc-block{border-left-color:var(--brand)}
+.evTone main .evpg .rc :is(.rc-block h3,.rc-title svg){color:var(--teal)}
+.evTone main .evpg .rc :is(.rc-meta,.rc-foot,small,p){color:var(--secondary)}
+.evTone main .evpg .rc .rc-item strong{color:var(--text)}
+.evTone main .evpg .rc :is(.rc-summary button,.rc-meta b,.rc-action){background:var(--tint);color:var(--teal);border-color:var(--brand)}
+}

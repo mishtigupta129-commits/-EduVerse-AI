@@ -1,0 +1,46 @@
+.campus{--bg:#10192c;--edge:#273650;--ink:#f6f8ff;--muted:#a7bbd9;--accent:#9dbdff;color-scheme:dark;color:var(--ink);font:14px/1.5 system-ui;overflow-wrap:anywhere}
+.light-theme .campus{--bg:white;--edge:#dce4ef;--ink:#162642;--muted:#566680;--accent:#214dd4;color-scheme:light}
+.campus,.campus fieldset,.campus .elist{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.campus :is(h1,h2,strong){font-weight:700;letter-spacing:-.025em;font-size:24px}
+.campus h2,.campus .ecard strong{font-size:17px}
+.campus small{display:block;color:var(--muted);font-size:13px}
+.campus :is(button,dialog,input,textarea,select,.ebox,.efacts){background:var(--bg);border:1px solid var(--edge);color:var(--ink);padding:10px 13px;border-radius:10px;max-width:100%;min-width:0}
+.campus button,.campus .eline{display:flex;align-items:center;gap:9px}
+.campus .eline{flex-wrap:wrap}.campus .push{flex:1}.campus .eline input.push{min-width:min(200px,100%)}
+.campus button{cursor:pointer;font-weight:550;font-size:13px;justify-content:center}.campus button:hover{border-color:#6589ff}
+.campus .blue{background:#4c46e9;color:white;border-color:transparent}.campus .ebox{padding:16px}.campus .eline+.eline{padding-top:12px}
+.campus :is(.estats,.ecards,.eform,.efacts,.ecal){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.campus .estats button{justify-content:space-between;text-align:left;color:var(--muted);padding:18px}.campus .estats strong{display:block;color:var(--ink)}.campus .estats svg{color:#8b91ff}.campus .estats button:nth-child(2) svg{color:#38bdf8}.campus .estats button:last-child svg{color:#22c798}
+.campus .ecard{text-align:left;justify-content:space-between;gap:16px;padding:16px;border-radius:15px}
+.campus .edesc{flex:1;display:grid;gap:3px}.campus .ecard span,.campus a{color:var(--accent)}
+.campus em{display:inline-block;font-style:normal;color:var(--accent);background:#657cfd20;font-size:12px;padding:4px 9px;border-radius:20px;margin-bottom:4px}
+.campus .eposter{width:160px;color:white;display:flex;align-items:center;gap:12px;padding:15px;border-radius:10px;background:repeating-radial-gradient(circle at 95% -40%,transparent 0 9px,#ffffff14 10px 11px),linear-gradient(120deg,hsl(var(--h),66%,29%),hsl(calc(var(--h) + 45),75%,46%))}
+.campus .ecards .ecard{flex-direction:column;align-items:stretch;overflow:hidden}.campus .ecards .eposter{width:100%;height:110px;justify-content:space-between;font-size:18px}
+.campus dialog{width:min(760px,95vw);margin:auto;padding:0 20px;max-height:90dvh;overflow:auto}
+.campus dialog::backdrop{background:#010617bf}.campus :is(.ehead,.efoot){position:sticky;top:0;background:var(--bg);padding:16px 0;justify-content:space-between;z-index:1}.campus .efoot{top:auto;bottom:0;color:var(--accent)}
+.campus :is(.efacts,.eform){grid-template-columns:repeat(2,minmax(0,1fr))}.campus .wide{grid-column:1/-1}.campus .eform :is(input:not([type=checkbox]),textarea,select){display:block;width:100%;margin-top:6px}
+.campus :is(img,video){max-height:320px;max-width:100%;margin:auto;object-fit:contain}.campus .epass{text-align:center}
+.campus .ecert{background:#fffaf0;color:#172552;text-align:center;border:7px double #ba9445;padding:45px 20px;line-height:2}.campus .ecert small{color:#405171}
+.campus .ecal{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.campus .ecal>div{background:var(--bg);border-radius:8px;padding:8px;min-height:90px}.campus .ecal button{font-size:12px;padding:5px;color:var(--accent)}
+@media(max-width:940px){.campus .ecards{grid-template-columns:repeat(2,minmax(0,1fr))}.campus .elist .ecard{flex-wrap:wrap}.campus .ecal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){.campus :is(.ecards,.eform){grid-template-columns:minmax(0,1fr)}.campus .estats{gap:5px}.campus .estats button{padding:8px;font-size:11px}.campus .estats svg{display:none}.campus .elist .eposter,.campus .eline .push{flex-basis:100%}.campus .ecal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{body:has(.ecert) *{visibility:hidden!important}.campus dialog:has(.ecert){position:fixed;inset:0;width:100%;max-height:none;overflow:visible}.campus dialog::backdrop{background:white}.campus .ecert,.campus .ecert *{visibility:visible!important}.campus .ecert{position:fixed;top:0;left:0;width:100%}}
+.campus .ecards .ecard{display:flex;gap:13px;border-radius:17px;padding:0 16px 16px;transition:border-color .2s,box-shadow .2s}
+.campus .ecards .ecard:hover{box-shadow:0 8px 25px #0002}
+.campus .ecards .eposter,.campus .eart{position:relative;display:flex;align-items:flex-end;justify-content:flex-start;isolation:isolate;overflow:hidden;width:auto;height:auto;aspect-ratio:2.24;margin:0 -16px;border-radius:0;background:#172855;padding:14px;color:white;font-size:13px}
+.campus .eart{margin:0;border-radius:12px;aspect-ratio:2.1}
+.campus .artframe{position:absolute;inset:0;overflow:hidden;z-index:-2}
+.campus .artframe img{position:absolute;width:200%;height:auto;max-height:none;max-width:none;top:50%;left:0}
+.campus .eposter:after,.campus .eart:after{content:'';position:absolute;inset:0;background:linear-gradient(10deg,#01051dc9,transparent 68%);z-index:-1}
+.campus .artlabel{padding:4px 10px;border-radius:6px;background:#050b21bf;border:1px solid #ffffff44;letter-spacing:.04em;font-size:12px}
+.campus .daybox{margin-left:auto;align-self:flex-start;display:grid;background:#fffffff5;border-radius:9px;color:#131f3c;padding:7px 12px;text-align:center;line-height:1.1;font-size:11px;letter-spacing:.06em}
+.campus .daybox b{font-size:22px}
+.campus .edesc strong{font-size:20px}.campus .edesc{gap:7px;align-content:start}
+.campus .trip{display:flex;align-items:center;gap:7px;color:var(--accent);font-weight:650;font-size:14px}
+.campus .trip svg{flex-shrink:0}.campus .place{color:var(--ink)}.campus .place svg{color:#fa935e}
+.campus .ecard .action{border-top:1px solid var(--edge);padding-top:12px;color:var(--accent);font-weight:700}
+.campus .ecard .urgent{background:#f59e0b26;color:#f6af38}
+.light-theme .campus .ecard .urgent{color:#974500}
+.campus .ecards .ecard .blankart{background:linear-gradient(135deg,#382288,#1689af)}
+.campus .ecard small{margin-top:3px}
+.campus .daybox,.campus .artlabel{flex-shrink:0}
